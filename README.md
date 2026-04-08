@@ -1,2 +1,3 @@
-# pages
-Public website
+# Pages
+
+This repository holds the **Public website** for Ingenieur in Limburg.
