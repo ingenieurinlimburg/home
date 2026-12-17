@@ -1,0 +1,45 @@
+baseURL = 'https://ingenieurinlimburg.github.io/home/'
+title = 'Ingenieur in Limburg'
+canonifyURLs = true
+
+# The visitor chooses the language (switcher in the menu). English is the default.
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true   # /en/ and /nl/; the root redirects to the default language
+
+[languages]
+  [languages.en]
+    locale = 'en'
+    label = 'English'
+    weight = 1
+    [[languages.en.menus.shortcuts]]
+      name = '<i class="fa-fw fab fa-github"></i> GitHub'
+      url = 'https://github.com/ingenieurinlimburg'
+      weight = 1000
+  [languages.nl]
+    locale = 'nl'
+    label = 'Nederlands'
+    weight = 2
+    [[languages.nl.menus.shortcuts]]
+      name = '<i class="fa-fw fab fa-github"></i> GitHub'
+      url = 'https://github.com/ingenieurinlimburg'
+      weight = 1000
+
+[module]
+  [[module.imports]]
+    path = 'github.com/ingenieurinlimburg/iil-hugo-theme'
+
+[params.iil]
+  acronym = 'iil'                        # written on the logo by the theme
+  extraCSS = ['css/home.css']            # the landing page's own styles, after the theme's
+
+# Hugo does not take [markup] from a theme, so every site sets it.
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+# Hugo does not take [outputs] from a theme; this makes the print button work.
+[outputs]
+  home = ['html', 'rss', 'print']
+  page = ['html', 'rss', 'print']
+  section = ['html', 'rss', 'print']

@@ -1,0 +1,28 @@
+{{- /*
+  Grid of cards, one per course (= one per top-level section of the site, in the current language).
+  Usage on the landing page:  {{< course-cards >}}
+  The data comes from the front matter of each course page, see layouts/shortcodes/course-meta.html.
+*/ -}}
+<div class="home-grid">
+{{- range site.Home.Sections.ByWeight }}
+{{- if .Params.acronym }}
+{{- $site := "" }}{{ with .Params.repo }}{{ $site = printf "https://ingenieurinlimburg.github.io/%s/" . }}{{ end }}
+{{- with .Params.site }}{{ $site = . }}{{ end }}
+  <article class="home-card">
+    <a class="home-card-head" href="{{ .RelPermalink }}">
+      <span class="home-card-acronym">{{ .Params.acronym }}</span>
+      <span class="home-card-title">{{ .Title }}</span>
+    </a>
+    <p class="home-card-meta">
+      {{- with .Params.year }}{{ . }}{{ end }}
+      {{- with .Params.semester }} &middot; {{ i18n "home-semester" }} {{ . }}{{ end }}
+    </p>
+    {{- with .Description }}<p class="home-card-desc">{{ . }}</p>{{ end }}
+    <ul class="home-card-links">
+      {{- if $site }}<li><a href="{{ $site }}" target="_blank" rel="noopener"><i class="fa-fw fas fa-graduation-cap"></i> {{ i18n "home-online-course" }}</a></li>{{ end }}
+      <li><a href="{{ .RelPermalink }}"><i class="fa-fw fas fa-circle-info"></i> {{ i18n "home-details" }}</a></li>
+    </ul>
+  </article>
+{{- end }}
+{{- end }}
+</div>

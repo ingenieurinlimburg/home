@@ -1,0 +1,103 @@
+/* Landing page of Ingenieur in Limburg: course cards and course metadata.
+   Written in terms of the theme's --IIL-* tokens, so it follows the theme's colours. */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat( auto-fill, minmax( 16rem, 1fr ) );
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  background: var( --IIL-surface );
+  border: 1px solid var( --IIL-line );
+  border-top: 4px solid var( --IIL-primary );
+  border-radius: 0.4rem;
+  padding: 1rem 1.1rem;
+}
+
+.home-card-head {
+  display: block;
+  text-decoration: none;
+}
+
+.home-card-acronym {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var( --IIL-primary );
+}
+
+.home-card-title {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: var( --IIL-text );
+}
+
+.home-card-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var( --IIL-muted );
+}
+
+.home-card-desc {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+}
+
+.home-card-links {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.9rem 0 0;
+}
+
+.home-card-links li { margin: 0.2rem 0; }
+
+/* Metadata table and buttons on a course page */
+.home-meta {
+  width: auto;
+  margin: 1rem 0;
+}
+
+.home-meta th {
+  text-align: left;
+  padding-right: 2rem;
+  color: var( --IIL-muted );
+  font-weight: 600;
+}
+
+.home-buttons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 1.2rem 0;
+}
+
+.home-buttons li { margin: 0; }
+
+.home-button {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var( --IIL-primary );
+  border-radius: 0.3rem;
+  text-decoration: none;
+  color: var( --IIL-primary );
+}
+
+.home-button:hover { background: var( --IIL-surface-strong ); }
+
+.home-button-primary {
+  background: var( --IIL-primary );
+  color: var( --IIL-on-primary );
+}
+
+.home-button-primary:hover {
+  background: var( --IIL-primary-hover );
+  color: var( --IIL-on-primary );
+}

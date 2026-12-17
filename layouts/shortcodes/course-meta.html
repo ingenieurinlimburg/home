@@ -1,0 +1,31 @@
+{{- /*
+  Metadata of a course page, read from its front matter. Usage on a course page:  {{< course-meta >}}
+
+  Front matter fields (all optional except title and acronym):
+    acronym   = 'ELSY'
+    code      = 5501           # code of the course in the UHasselt study guide; the ECTS sheet link is derived from it
+    year      = '1 ABa'
+    semester  = 2
+    language  = 'nl'           # language of the online course ('en' or 'nl')
+    repo      = 'course_elsy'  # repository in the ingenieurinlimburg organisation; the site URL is derived from it
+    site      = '...'          # only to override the derived URL of the online course
+*/ -}}
+{{- $p := .Page }}
+{{- $site := "" }}{{ with $p.Params.repo }}{{ $site = printf "https://ingenieurinlimburg.github.io/%s/" . }}{{ end }}
+{{- with $p.Params.site }}{{ $site = . }}{{ end }}
+<table class="home-meta">
+  <tbody>
+    <tr><th>{{ i18n "home-code" }}</th><td>{{ $p.Params.code }}</td></tr>
+    <tr><th>{{ i18n "home-year" }}</th><td>{{ $p.Params.year }}</td></tr>
+    <tr><th>{{ i18n "home-semester" }}</th><td>{{ $p.Params.semester }}</td></tr>
+    {{- with $p.Params.language }}
+    <tr><th>{{ i18n "home-course-language" }}</th><td>{{ i18n (printf "home-lang-%s" .) }}</td></tr>
+    {{- end }}
+  </tbody>
+</table>
+
+<ul class="home-buttons">
+  {{- if $site }}<li><a class="home-button home-button-primary" href="{{ $site }}" target="_blank" rel="noopener"><i class="fa-fw fas fa-graduation-cap"></i> {{ i18n "home-online-course" }}</a></li>{{ end }}
+  {{- with $p.Params.code }}<li><a class="home-button" href="https://studiegidswww.uhasselt.be/opleidingsonderdeel.aspx?i={{ . }}" target="_blank" rel="noopener"><i class="fa-fw fas fa-file-lines"></i> {{ i18n "home-ects-sheet" }}</a></li>{{ end }}
+  {{- with $p.Params.repo }}<li><a class="home-button" href="https://github.com/ingenieurinlimburg/{{ . }}" target="_blank" rel="noopener"><i class="fa-fw fab fa-github"></i> {{ i18n "home-repository" }}</a></li>{{ end }}
+</ul>

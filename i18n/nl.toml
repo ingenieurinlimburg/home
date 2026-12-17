@@ -1,0 +1,34 @@
+# Teksten van de landingspagina (de teksten van het thema zelf staan in iil-hugo-theme).
+
+[home-online-course]
+other = "Online cursus"
+
+[home-ects-sheet]
+other = "ECTS-fiche"
+
+[home-repository]
+other = "GitHub-repository"
+
+[home-details]
+other = "Details van de cursus"
+
+[home-code]
+other = "Code opleidingsonderdeel"
+
+[home-year]
+other = "Jaar"
+
+[home-semester]
+other = "Semester"
+
+[home-course-language]
+other = "Taal van de cursus"
+
+[home-lang-en]
+other = "Engels"
+
+[home-lang-nl]
+other = "Nederlands"
+
+[home-links]
+other = "Links"
